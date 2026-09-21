@@ -1,0 +1,554 @@
+/* ========================= */
+/* PRODUCT MODAL OVERLAY */
+/* ========================= */
+
+.product-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: rgba(0, 0, 0, 0.7);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  animation: modalFadeIn 0.25s ease;
+}
+
+/* ========================= */
+/* MODAL */
+/* ========================= */
+
+.product-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 1200px;
+  max-height: 90vh;
+
+  background: #fff;
+  border-radius: 8px;
+
+  display: grid;
+  grid-template-columns: 45% 55%;
+
+  overflow: hidden;
+
+  animation: modalSlideUp 0.3s ease;
+}
+
+/* ========================= */
+/* CLOSE BUTTON */
+/* ========================= */
+
+.product-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 16px;
+
+  cursor: pointer;
+  z-index: 5;
+
+  transition: 0.3s ease;
+}
+
+.product-modal-close:hover {
+  background: #000;
+}
+
+/* ========================= */
+/* IMAGE */
+/* ========================= */
+/* ========================= */
+/* IMAGE SLIDER */
+/* ========================= */
+
+.product-modal-image {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+
+  background: #f1f1f1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.product-modal-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  display: block;
+}
+
+/* ========================= */
+/* SLIDER ARROWS */
+/* ========================= */
+
+.product-slider-btn {
+  position: absolute;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  z-index: 3;
+
+  transition: 0.3s ease;
+}
+
+.product-slider-btn:hover {
+  background: #000;
+}
+
+.product-slider-prev {
+  left: 15px;
+}
+
+.product-slider-next {
+  right: 15px;
+}
+
+.product-slider-btn svg {
+  font-size: 14px;
+}
+
+/* ========================= */
+/* SLIDER DOTS */
+/* ========================= */
+
+.product-slider-dots {
+  position: absolute;
+
+  bottom: 15px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  z-index: 3;
+}
+
+.product-slider-dot {
+  width: 8px;
+  height: 8px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.35);
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.product-slider-dot.active {
+  background: #000;
+  transform: scale(1.2);
+}
+/* ========================= */
+/* CONTENT */
+/* ========================= */
+
+.product-modal-content {
+  padding: 45px 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  overflow-y: auto;
+}
+
+.product-modal-content h2 {
+  font-family: "Playfair Display", serif;
+
+  font-size: 30px;
+  line-height: 1.3;
+  font-weight: 600;
+
+  color: #222;
+
+  margin: 0 40px 15px 0;
+}
+
+.product-modal-divider {
+  width: 55px;
+  height: 3px;
+
+  background: #caa05c;
+
+  margin-bottom: 25px;
+}
+
+.product-modal-content h4 {
+  font-size: 16px;
+  font-weight: 600;
+
+  color: #222;
+
+  margin: 0 0 15px;
+}
+
+.product-modal-content ul {
+  margin: 0 0 30px;
+  padding-left: 20px;
+}
+
+.product-modal-content li {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+
+  margin-bottom: 8px;
+}
+
+/* ========================= */
+/* WHATSAPP BUTTON */
+/* ========================= */
+
+.product-modal-enquiry {
+  width: fit-content;
+  min-width: 220px;
+  padding: 11px 22px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: #000;
+  color: #fff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+
+  align-self: flex-start;
+}
+
+
+.product-modal-enquiry svg {
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #25d366;
+}
+.product-modal-enquiry:hover {
+  background: #333;
+}
+
+/* ========================= */
+/* ANIMATIONS */
+/* ========================= */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media (max-width: 768px) {
+  .product-modal {
+    max-width: 500px;
+    max-height: 90vh;
+
+    display: block;
+
+    overflow-y: auto;
+  }
+
+  .product-modal-image {
+    height: 400px;
+    min-height: auto;
+  }
+
+  .product-modal-content {
+    padding: 30px 25px;
+  }
+
+  .product-modal-content h2 {
+    font-size: 25px;
+  }
+
+  .product-modal-close {
+    width: 34px;
+    height: 34px;
+
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* ========================= */
+/* SMALL MOBILE */
+/* ========================= */
+
+@media (max-width: 480px) {
+  .product-modal-overlay {
+    padding: 15px;
+  }
+
+  .product-modal-image {
+    height: 350px;
+  }
+
+  .product-modal-content {
+    padding: 25px 20px;
+  }
+
+  .product-modal-content h2 {
+    font-size: 22px;
+  }
+
+  .product-modal-content li {
+    font-size: 13px;
+  }
+}
+.product-modal-content ul {
+  margin: 0 0 30px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.product-modal-content li {
+  padding-left: 4px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+@media (max-width: 768px) {
+  .product-modal-images {
+    height: auto;
+    min-height: auto;
+
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+
+    padding: 8px;
+  }
+
+  .product-modal-image {
+    height: 300px;
+    min-height: auto;
+  }
+
+  .product-modal-content {
+    padding: 30px 25px;
+  }
+
+  .product-modal-content h2 {
+    font-size: 25px;
+  }
+
+  .product-modal-close {
+    width: 34px;
+    height: 34px;
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-modal-overlay {
+    padding: 15px;
+  }
+
+  .product-modal-images {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .product-modal-image {
+    height: 230px;
+  }
+
+  .product-modal-content {
+    padding: 25px 20px;
+  }
+
+  .product-modal-content h2 {
+    font-size: 22px;
+  }
+
+  .product-modal-content li {
+    font-size: 13px;
+  }
+}
+@media (max-width: 768px) {
+  .product-modal {
+    max-width: 500px;
+    max-height: 90vh;
+    display: block;
+    overflow-y: auto;
+  }
+
+  .product-modal-image {
+    height: 400px;
+    min-height: auto;
+  }
+
+  .product-slider-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .product-slider-prev {
+    left: 10px;
+  }
+
+  .product-slider-next {
+    right: 10px;
+  }
+
+  .product-modal-content {
+    padding: 30px 25px;
+  }
+
+  .product-modal-content h2 {
+    font-size: 25px;
+  }
+
+  .product-modal-close {
+    width: 34px;
+    height: 34px;
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-modal-overlay {
+    padding: 15px;
+  }
+
+  .product-modal-image {
+    height: 350px;
+  }
+
+  .product-slider-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .product-slider-btn svg {
+    font-size: 12px;
+  }
+
+  .product-modal-content {
+    padding: 25px 20px;
+  }
+
+  .product-modal-content h2 {
+    font-size: 22px;
+  }
+
+  .product-modal-content li {
+    font-size: 13px;
+  }
+}
+.product-modal-image {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 500px;
+  background: #f1f1f1;
+}
+
+.product-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+
+  transition: transform 0.5s ease-in-out;
+}
+
+.product-slide {
+  min-width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-slide img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  display: block;
+}

@@ -1,0 +1,112 @@
+.signagesec {
+  position: relative;
+  width: 100%;
+  background-color: #f6f6f6;
+  padding: 10px 20px 550px; /* extra top padding for spacing */
+  overflow: hidden;
+}
+
+/* CONTAINER */
+.signagesec-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  text-align: center;
+}
+
+.signagesec-title {
+  font-size: 200px; 
+  font-weight: 800;
+ color: rgba(229, 229, 229, 0.4);
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 20px;
+  position: relative;
+  z-index: 1; /* 👈 raise above the image */
+  white-space: nowrap;
+  margin-bottom: 0;
+}
+/* BOTTOM OVERLAY IMAGE */
+.signagesec-banner {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 100%;
+  z-index: 2; /* 👈 lower than the text */
+  overflow: hidden;
+  border-radius: 12px; 
+  pointer-events: none; /* optional, avoids interfering with text */
+}
+
+.signagesec-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px; 
+  object-fit: cover;
+  opacity: 0.95;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .signagesec-title {
+    font-size: 200px;
+    letter-spacing: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .signagesec-title {
+    font-size: 70px;
+    letter-spacing: 5px;
+  }
+  .signagesec-banner img {
+    width: 90%;
+  }
+}
+/* ========================= */
+/* ✅ SIGNAGE MOBILE FIX */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+  .signagesec {
+    padding: 10px 15px 160px;  /* 🔥 reduce top + bottom space */
+  }
+
+  /* 🔥 BIGGER HEADING */
+  .signagesec-title {
+    font-size: 90px;   /* was 70px */
+    letter-spacing: 6px;
+  }
+
+  /* 🔥 MOVE IMAGE UP + MAKE BIGGER */
+  .signagesec-banner {
+    top: 40%;   /* was 60% → bring closer */
+    width: 110%; /* slightly bigger visual */
+  }
+
+  .signagesec-banner img {
+    width: 100%;
+  }
+}
+
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+
+  .signagesec {
+    padding: 5px 10px 90px;  /* even tighter */
+  }
+
+  .signagesec-title {
+    font-size: 70px;   /* still bold but fits small screens */
+    letter-spacing: 4px;
+  }
+
+  .signagesec-banner {
+    top: 52%;
+    width: 120%;  /* 🔥 more dominant image */
+  }
+}

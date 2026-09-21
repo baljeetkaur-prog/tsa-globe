@@ -1,0 +1,346 @@
+.mainservices {
+  width: 100%;
+  background-color: #f6f6f6;
+  padding: 100px 20px;
+}
+
+.mainservices-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.mainservices-header-wrapper {
+  margin-bottom: 70px;
+}
+
+.mainservices-header-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* BADGE */
+.mainservices-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: "Poppins", sans-serif;
+}
+
+.mainservices-badge-dot {
+  width: 10px;
+  height: 10px;
+  background: #caa05c;
+  border-radius: 50%;
+  position: relative;
+}
+
+.mainservices-badge-dot::before,
+.mainservices-badge-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(202, 160, 92, 0.6);
+  animation: mainservices-ring 1.5s infinite;
+}
+
+.mainservices-badge-dot::after {
+  animation-delay: 0.8s;
+}
+
+@keyframes mainservices-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* HEADING */
+.mainservices-heading-column {
+  max-width: 800px;
+}
+
+.mainservices-heading {
+  font-size: 56px;
+  font-weight: 600;
+  font-family: "Playfair Display", serif;
+  color: #333;
+}
+
+.mainservices-heading span {
+  color: #caa05c;
+}
+
+.mainservices-subtext {
+  font-size: 16px;
+  color: #59585d;
+  margin-top: 20px;
+  line-height: 1.7;
+  font-family: "Poppins", sans-serif;
+}
+
+/* MAIN CONTENT */
+.mainservices-content {
+  display: flex;
+  gap: 60px;
+  align-items: stretch;
+}
+
+/* IMAGE (FIXED VERSION) */
+.mainservices-image {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+
+  /* 🔥 KEY FIX */
+  width: 100%;
+  min-height: 400px;
+  flex-shrink: 0;
+}
+
+/* IMAGES */
+.mainservices-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+
+.mainservices-img.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* OVERLAY */
+.mainservices-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 2;
+}
+
+/* LIST */
+.mainservices-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.mainservices-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  transition: all 0.3s ease, border-color 0.3s ease;
+}
+
+.mainservices-item-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mainservices-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.mainservices-arrow svg {
+  font-size: 20px;
+  color: #000;
+  transition: all 0.3s ease;
+}
+
+.mainservices-item:hover .mainservices-arrow,
+.mainservices-item.active .mainservices-arrow {
+  background-color: #caa05c;
+}
+
+.mainservices-item:hover .mainservices-arrow svg,
+.mainservices-item.active .mainservices-arrow svg {
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+.mainservices-item:hover,
+.mainservices-item.active {
+  border-bottom: 1px solid #caa05c;
+}
+
+.mainservices-number {
+  font-size: 18px;
+  color: #aaa;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+}
+
+.mainservices-item h4 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #333;
+  font-family: "Poppins", sans-serif;
+  transition: 0.3s;
+}
+
+.mainservices-item:hover h4,
+.mainservices-item.active h4 {
+  color: #caa05c;
+}
+
+.mainservices-item:hover .mainservices-number,
+.mainservices-item.active .mainservices-number {
+  color: #caa05c;
+}
+
+/* GLASS CARD */
+.tsa-card-text {
+  max-width: 400px;
+  background: rgba(30, 20, 10, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 30px 25px;
+  color: #fff;
+  border-radius: 20px;
+}
+
+.tsa-card-text h4 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+}
+
+.tsa-card-text p {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ========================= */
+/* ✅ RESPONSIVE FIXES */
+/* ========================= */
+
+@media (max-width: 1024px) {
+  .mainservices-content {
+    flex-direction: column;
+  }
+
+  .mainservices-image {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainservices-heading {
+    font-size: 38px;
+  }
+
+  .mainservices-item h4 {
+    font-size: 20px;
+  }
+
+  .mainservices-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .mainservices-image {
+    width: 100%;
+    min-height: 280px;  /* 🔥 prevents disappearing */
+    flex-shrink: 0;
+  }
+
+  .mainservices-list {
+    width: 100%;
+  }
+
+  .tsa-card-text {
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .tsa-card-text h4 {
+    font-size: 16px;
+  }
+
+  .tsa-card-text p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 768px) {
+  .mainservices-heading {
+    font-size: 32px;   /* 🔥 match */
+    line-height: 1.3;
+  }
+
+  .mainservices-subtext {
+    font-size: 14px;   /* 🔥 match */
+  }
+
+  .mainservices-item h4 {
+    font-size: 20px;   /* already correct */
+  }
+}
+@media (max-width: 768px) {
+
+  /* 🔥 Reduce header spacing */
+  .mainservices-header-wrapper {
+    margin-bottom: 30px;
+  }
+
+  /* 🔥 Reduce gap between badge & text */
+  .mainservices-header-row {
+    gap: 15px;
+  }
+
+  /* 🔥 Reduce paragraph spacing */
+  .mainservices-subtext {
+    margin-top: 10px;
+  }
+
+  /* 🔥 Reduce space between image & list */
+  .mainservices-content {
+    gap: 20px;
+  }
+
+}
+.mainservices-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+}

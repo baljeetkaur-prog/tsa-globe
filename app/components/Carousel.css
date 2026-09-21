@@ -1,0 +1,468 @@
+/* MAIN CAROUSEL */
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.tsa-carousel {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* MAIN SLIDES */
+.tsa-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  z-index: 0;
+  
+  background-color: #000; /* 🔹 ADD THIS */
+}
+
+.tsa-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.tsa-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+
+  /* subtle dark overlay to highlight text */
+  background-blend-mode: overlay;
+  background-color: rgba(0, 0, 0, 0.2); /* 🔹 tweak opacity 0.3-0.5 */
+}
+
+.tsa-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.05),  /* 🔻 was 0.09 */
+    rgba(0, 0, 0, 0.02),  /* 🔻 was 0.03 */
+    rgba(0, 0, 0, 0)
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* BLACK TRANSITION LAYER */
+.tsa-black-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+ background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.25) 0%,   /* 🔻 was 0.4 */
+    rgba(0,0,0,0.15) 50%,  /* 🔻 was 0.25 */
+    rgba(0,0,0,0.05) 100%  /* 🔻 was 0.1 */
+  );
+  z-index: 2;
+}
+/* OVERLAY TEXT */
+.tsa-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+
+.tsa-overlay .tsa-container {
+  flex-direction: column;
+  align-items: flex-start; /* left align text */
+  justify-content: center;
+  height: 100%;
+}
+
+.tsa-overlay-content {
+  max-width: 1200px;
+  color: white;
+  margin-top: 100px;
+}
+
+.tsa-overlay-content h1 {
+  font-size: 80px;
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  
+  /* 🔹 Make heading more highlighted */
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4); /* subtle dark outline */
+  color: #fff; /* keep white */
+}
+.tsa-overlay-content p,
+.tsa-cta-btn {
+  opacity: 0;
+}
+
+/* MINI CAROUSEL */
+.tsa-mini-wrapper {
+  position: absolute;
+  bottom: 40px;
+  width: 100%;
+}
+
+.tsa-mini-carousel {
+  margin-left: auto;
+  width: 500px;
+  height: 300px;
+  position: relative;
+  z-index: 3;
+}
+
+.tsa-mini-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 20px;
+
+  opacity: 0;
+  transform: translateX(30px); /* smoother */
+  transition: all 0.8s ease;
+}
+
+
+.tsa-mini-slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* CARDS */
+.tsa-card {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tsa-card-text-carousel {
+  background: rgba(30, 20, 10, 0.55); /* tinted glass */
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 15px 25px 25px;
+  color: #fff;
+  text-align: left;
+  border-radius: 20px;
+}
+
+.tsa-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* BADGE */
+.tsa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.tsa-badge-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  background: #caa05c;
+  border-radius: 50%;
+}
+
+.tsa-badge-dot::before,
+.tsa-badge-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(202, 160, 92, 0.6);
+  animation: tsa-ring 1.5s infinite;
+}
+
+.tsa-badge-dot::after {
+  animation-delay: 0.9s;
+}
+
+@keyframes tsa-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* SUBTEXT AND CTA */
+.tsa-subtext {
+  margin-top: 10px;
+  margin-left: 90px;
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  color: #e2e8f0;
+}
+
+.tsa-cta-btn {
+  margin-top: 20px;
+  margin-left: 90px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.tsa-cta-btn:hover{
+  background: #fff; 
+  color: #000; 
+}
+
+.tsa-btn-icon {
+  width: 26px;
+  height: 26px;
+  background: #caa05c;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.tsa-btn-icon:hover{
+  background: #000; 
+  color: #fff; 
+}
+
+.tsa-btn-arrow {
+  color: #fff;
+  font-size: 16px;
+}
+
+/* MINI CARD TEXT */
+.tsa-card-number {
+  font-size: 50px;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+}
+
+.tsa-card-title {
+  font-size: 17px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.5;
+}
+
+.tsa-card-services {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.tsa-card-services li {
+  font-size: 18px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.tsa-card-services li::before {
+  content: none;
+}
+
+/* SCROLL BUTTON */
+.tsa-scroll-down {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.tsa-scroll-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #caa05c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: tsa-bounce 1.5s infinite;
+}
+
+.tsa-scroll-btn:hover {
+  transform: translateY(5px);
+}
+
+@keyframes tsa-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+@media (max-width: 992px) {
+  .tsa-mini-wrapper {
+    display: none;
+  }
+}
+@media (max-width: 992px) {
+  .tsa-mini-wrapper {
+    display: none;
+  }
+}
+@media (max-width: 992px) {
+  .tsa-overlay-content h1 {
+    font-size: 38px;
+  }
+}
+@media (max-width: 992px) {
+
+  /* CENTER EVERYTHING */
+  .tsa-overlay {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .tsa-overlay .tsa-container {
+    align-items: center;
+  }
+
+  .tsa-overlay-content {
+    margin-top: 0;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  /* HEADING */
+  .tsa-overlay-content h1 {
+    font-size: 38px;
+  }
+
+  /* 🔥 FIX: REMOVE LEFT SHIFT COMPLETELY */
+  .tsa-subtext {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .tsa-cta-btn {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* CENTER BUTTON PROPERLY */
+  .tsa-cta-btn {
+    justify-content: center;
+  }
+
+  /* BADGE CENTER */
+  .tsa-badge {
+    justify-content: center;
+  }
+
+  /* HIDE MINI */
+  .tsa-mini-wrapper {
+    display: none;
+  }
+}
+/* 🔒 Hide content by default (desktop) */
+.tsa-overlay-content {
+  display: none;
+}
+@media (max-width: 768px) {
+  .tsa-overlay-content {
+    display: block;
+  }
+}
+@media (max-width: 768px) {
+  .tsa-bg {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+}
+/* ARROWS */
+.tsa-arrows {
+  display: none; /* hidden on mobile */
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.tsa-arrow {
+  pointer-events: all; 
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.tsa-arrow-left {
+  left: 20px; /* move inside from the left edge */
+}
+
+.tsa-arrow-right {
+  right: 20px; /* move inside from the right edge */
+}
+
+.tsa-arrow:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+/* Show arrows only on desktop */
+@media screen and (min-width: 1024px) {
+  .tsa-arrows {
+    display: block; /* flex no longer needed, position absolute handles placement */
+  }
+}

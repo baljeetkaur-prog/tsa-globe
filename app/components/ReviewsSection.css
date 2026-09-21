@@ -1,0 +1,474 @@
+.reviewsec {
+  background-color: #f6f6f6;
+  padding: 60px 20px;
+}
+
+.reviewsec-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* HEADER: badge + heading */
+.reviewsec-header-wrapper {
+  margin-bottom: 60px;
+}
+
+.reviewsec-header-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.reviewsec-badge-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid #ccc;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: #000;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Poppins', sans-serif;
+}
+
+.reviewsec-badge-dot {
+  width: 10px;
+  height: 10px;
+  background: #caa05c;
+  border-radius: 50%;
+  position: relative;
+}
+.reviewsec-heading span{
+    color: #caa05c;
+}
+.reviewsec-stars svg {
+  width: 20px;      /* size of the star */
+  height: 20px;
+  stroke-width: 0;  /* remove outline */
+}
+.reviewsec-badge-dot::before,
+.reviewsec-badge-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(202, 160, 92, 0.6);
+  animation: reviewsec-ring 1.5s infinite;
+}
+
+.reviewsec-badge-dot::after {
+  animation-delay: 0.9s;
+}
+
+@keyframes reviewsec-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.reviewsec-heading-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviewsec-heading {
+  font-size: 60px;
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+  color: #333;
+  line-height: 1.1;
+}
+
+/* REVIEW CONTENT */
+.reviewsec-content {
+  display: flex;
+  align-items: stretch; /* stretch text and image to same height */
+  gap: 50px;
+  flex-wrap: wrap;
+}
+.reviewsec-img {
+  width: 600px;       /* bigger width */
+  max-width: 100%;    /* responsive for smaller screens */
+  border-radius: 12px; /* slightly larger rounding */
+  object-fit: cover;   /* ensures it fills the space nicely */
+}
+.reviewsec-text {
+  flex: 1;         
+  min-width: 350px;
+
+  display: flex;           /* make it flex container */
+  flex-direction: column;  /* stack children vertically */
+  justify-content: flex-start; /* push client info to bottom */
+  
+}
+.reviewsec-rating-row {
+  display: flex;
+  align-items: center;      /* vertical alignment */
+  justify-content: space-between; /* number+stars on left, para on right */
+  gap: 20px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;          /* responsive stacking for small screens */
+}
+.reviewsec-rating-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.reviewsec-short-para {
+  color: #000;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 600; 
+  max-width: 400px; /* limit width to prevent wrapping */
+  margin: 0;
+}
+/* Rating */
+.reviewsec-rating {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.reviewsec-number {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.reviewsec-stars-total {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reviewsec-stars {
+  display: flex;
+  gap: 2px;
+  font-size: 24px;
+}
+
+.reviewsec-total {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Paragraph & divider */
+.reviewsec-paragraph {
+  font-size: 25px;
+  margin: 15px 0 60px 0; /* only bottom margin to separate from client info */
+  text-align: center;
+  line-height: 1.6;
+}
+.reviewsec-divider {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 20px 0;
+}
+
+/* Client info */
+.reviewsec-client {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.reviewsec-client-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.reviewsec-client-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviewsec-client-name {
+  font-weight: 600;
+  margin: 0;
+}
+
+.reviewsec-client-company {
+  font-size: 14px;
+  color: #777;
+  margin: 0;
+}
+/* wrapper ensures overflow hidden */
+.reviewsec-slide-wrapper {
+  position: relative;
+  overflow: hidden;
+  min-height: 200px; /* adjust to fit your content */
+  margin-top: 0; /* remove extra top space */
+  padding-top: 0; /* ensure no padding */
+}
+
+/* actual sliding content */
+.reviewsec-slide {
+  animation: slideIn 0.5s ease forwards;
+  margin: 0; /* remove extra margin */
+  padding: 0; /* remove extra padding */
+}
+/* Slide from right */
+@keyframes slideIn {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+/* ========================= */
+/* ✅ REVIEW MOBILE MATCH (servicesec) */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+  /* 🔥 SECTION PADDING SAME */
+  .reviewsec {
+    padding: 70px 20px;
+  }
+
+  /* 🔥 HEADER SPACING */
+  .reviewsec-header-wrapper {
+    margin-bottom: 30px;
+  }
+
+  .reviewsec-header-row {
+    align-items: flex-start;
+    text-align: left;
+    gap: 15px;
+  }
+
+  /* 🔥 HEADING MATCH */
+  .reviewsec-heading {
+    font-size: 32px;   /* match servicesec */
+    line-height: 1.3;
+  }
+
+  /* 🔥 IMAGE FULL WIDTH */
+  .reviewsec-img {
+    width: 100%;
+  }
+
+  .reviewsec-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  /* 🔥 RATING ROW STACK */
+  .reviewsec-rating-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* 🔥 NUMBER SMALLER */
+  .reviewsec-number {
+    font-size: 36px;
+  }
+
+  .reviewsec-stars svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .reviewsec-total {
+    font-size: 13px;
+  }
+
+  /* 🔥 SHORT PARA MATCH */
+  .reviewsec-short-para {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  /* 🔥 MAIN REVIEW TEXT */
+  .reviewsec-paragraph {
+    font-size: 18px;   /* from 25px → balanced */
+    margin: 15px 0 30px;
+    text-align: left;
+  }
+
+  /* 🔥 CLIENT INFO */
+  .reviewsec-client-name {
+    font-size: 14px;
+  }
+
+  .reviewsec-client-company {
+    font-size: 13px;
+  }
+
+  /* 🔥 SLIDER HEIGHT REDUCE */
+  .reviewsec-slide-wrapper {
+    min-height: auto;
+  }
+}
+
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+
+  .reviewsec-heading {
+    font-size: 28px;   /* match servicesec */
+  }
+
+  .reviewsec-short-para {
+    font-size: 13px;
+  }
+
+  .reviewsec-paragraph {
+    font-size: 16px;
+  }
+
+  .reviewsec-number {
+    font-size: 30px;
+  }
+}
+/* ============================= */
+/* REVIEW SECTION MOBILE FIXES */
+/* ============================= */
+@media (max-width: 768px) {
+
+  .reviewsec {
+    padding: 50px 20px; /* container padding */
+  }
+
+  .reviewsec-container {
+    max-width: 100%;  /* allow full width */
+    padding: 0 15px;  /* inner padding */
+    box-sizing: border-box; /* prevent overflow */
+  }
+
+  .reviewsec-header-wrapper {
+    margin-bottom: 25px;
+  }
+
+  .reviewsec-heading {
+    font-size: 32px;
+    line-height: 1.3;
+    text-align: left;
+    word-break: break-word; /* prevent overflow of long text */
+  }
+
+  .reviewsec-content {
+    flex-direction: column; /* stack image + text */
+    gap: 20px;
+  }
+
+  .reviewsec-img {
+    width: 100%;
+    height: auto; /* maintain aspect ratio */
+    max-width: 100%;
+  }
+
+  .reviewsec-text {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .reviewsec-rating-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .reviewsec-number {
+    font-size: 36px;
+  }
+
+  .reviewsec-stars svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .reviewsec-total {
+    font-size: 13px;
+  }
+
+  .reviewsec-short-para {
+    font-size: 14px;
+    max-width: 100%; /* allow full width inside container */
+  }
+
+  .reviewsec-paragraph {
+    font-size: 18px;
+    margin: 15px 0 25px;
+    text-align: left;
+    word-break: break-word;
+  }
+
+  .reviewsec-client-name {
+    font-size: 14px;
+  }
+
+  .reviewsec-client-company {
+    font-size: 13px;
+  }
+
+  .reviewsec-slide-wrapper {
+    min-height: auto;
+  }
+
+  .reviewsec-divider {
+    margin: 15px 0;
+  }
+}
+
+/* EXTRA SMALL SCREENS */
+@media (max-width: 480px) {
+
+  .reviewsec {
+    padding: 40px 15px;
+  }
+
+  .reviewsec-container {
+    padding: 0 10px;
+  }
+
+  .reviewsec-heading {
+    font-size: 28px;
+  }
+
+  .reviewsec-paragraph {
+    font-size: 16px;
+  }
+
+  .reviewsec-number {
+    font-size: 30px;
+  }
+
+  .reviewsec-short-para {
+    font-size: 13px;
+  }
+
+  .reviewsec-divider {
+    margin: 10px 0;
+  }
+
+  .reviewsec-client-info {
+    flex: 1;
+    min-width: 0; /* prevent overflow */
+  }
+
+  .reviewsec-client-name,
+  .reviewsec-client-company {
+    word-break: break-word; /* prevent overflow of long names */
+  }
+
+  .reviewsec-text,
+  .reviewsec-slide-wrapper,
+  .reviewsec-slide {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

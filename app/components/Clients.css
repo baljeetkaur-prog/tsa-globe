@@ -1,0 +1,135 @@
+.clients {
+  background-color: #f6f6f6;
+  padding: 60px 20px;
+  overflow: hidden;
+}
+
+.clients-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+.clients-heading span{
+    color: #caa05c; 
+}
+
+.clients-heading {
+  font-size: 50px;
+  font-weight: 600;
+  margin-bottom: 60px;
+  font-family: 'Playfair Display', serif;
+  color: #333;
+}
+
+/* Marquee wrapper */
+.clients-marquee {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+/* Track for infinite scroll */
+.clients-track {
+  display: flex;
+  gap: 70px;
+  width: max-content; /* ensures flex container fits all logos */
+  animation: marquee 20s linear infinite;
+  align-items: center;
+}
+
+/* individual logo */
+.clients-logo img {
+  height: 80px; /* adjust size */
+  object-fit: contain;
+}
+
+/* Duplicate wrapper inside track */
+.clients-track > .clients-logo {
+  flex-shrink: 0; /* prevent logos from shrinking */
+}
+
+/* Infinite scroll animation: move by 50% of track (one full set of logos) */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause on hover */
+.clients-marquee:hover .clients-track {
+  animation-play-state: paused;
+}
+/* ========================= */
+/* 🔹 CLIENTS SECTION RESPONSIVE */
+/* ========================= */
+
+/* Medium screens: tablets and smaller desktops */
+@media (max-width: 1200px) {
+  .clients-heading {
+    font-size: 42px;
+    margin-bottom: 40px;
+  }
+
+  .clients-track {
+    gap: 50px;
+  }
+
+  .clients-logo img {
+    height: 70px;
+  }
+}
+
+/* Small screens: typical tablets & large mobiles */
+@media (max-width: 992px) {
+  .clients-heading {
+    font-size: 36px;
+    margin-bottom: 30px;
+  }
+
+  .clients-track {
+    gap: 40px;
+  }
+
+  .clients-logo img {
+    height: 60px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+  .clients {
+    padding: 50px 20px;
+  }
+
+  .clients-heading {
+    font-size: 32px;
+    margin-bottom: 25px;
+  }
+
+  .clients-track {
+    gap: 30px;
+  }
+
+  .clients-logo img {
+    height: 50px;
+  }
+}
+
+/* Extra small screens: portrait mobiles */
+@media (max-width: 480px) {
+  .clients-heading {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .clients-track {
+    gap: 20px;
+  }
+
+  .clients-logo img {
+    height: 40px;
+  }
+}

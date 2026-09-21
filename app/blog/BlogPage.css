@@ -1,0 +1,584 @@
+/* ========================= */
+/* BLOG PAGE BASE STYLES */
+/* ========================= */
+.blog-page {
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  background: #f6f6f6;
+}
+
+/* ========================= */
+/* BLOG BANNER */
+/* ========================= */
+.blog-banner {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  background: url("/images/about.png") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blog-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+.blog-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.blog-content h1 {
+  font-size: 50px;
+  font-weight: 600;
+}
+
+.blog-breadcrumb {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.blog-breadcrumb a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ========================= */
+/* BLOG LIST SECTION */
+/* ========================= */
+.blog-section {
+  padding: 80px 20px;
+}
+
+.blog-container {
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* BLOG MAIN LAYOUT */
+.blog-main-layout {
+  display: flex;
+  gap: 40px;
+}
+
+/* LEFT COLUMN */
+.blog-list {
+  flex: 3;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+/* RIGHT COLUMN: SIDEBAR */
+.blog-sidebar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ========================= */
+/* BLOG CARD */
+/* ========================= */
+.blog-card {
+  display: flex;
+  background: transparent;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  gap: 10px;
+  padding: 20px 0; 
+  align-items: center;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+/* Wrapper to constrain image */
+.blog-card-image-wrapper {
+  width: 400px;
+  max-height: 300px;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden; /* ensure image stays inside */
+  flex-shrink: 0;
+}
+
+/* Image inside wrapper */
+.blog-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease-in-out; /* smooth scale */
+}
+
+.blog-card:hover .blog-card-image {
+  transform: scale(1.09); /* zoom in without expanding container */
+}
+.blog-card-content {
+  flex: 1;
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: flex-start;
+}
+.blog-card-content:hover{
+    cursor: pointer;
+}
+
+
+.blog-card-content h2 {
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.blog-card-meta {
+  display: flex;
+  gap: 5px; /* spacing between items */
+  font-size: 14px;
+  color: #9f9fa4; /* default for date */
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.meta-separator {
+  color: #caa05c; /* dot color */
+}
+
+.blog-admin {
+  font-weight: 500;
+  color: #caa05c; /* Admin text color */
+}
+.blog-category {
+  background: #caa05c;
+  color: #fff;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.blog-date,
+.blog-admin {
+  font-weight: 500;
+}
+
+/* Blog summary paragraph */
+.blog-card-content p {
+  font-size: 15px;
+  color: #59585d;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.read-more {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #000;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #caa05c;
+  text-underline-offset: 3px;
+  transition: color 0.3s, text-decoration-color 0.3s;
+  cursor: pointer;
+}
+
+.read-more:hover {
+  color: #caa05c;
+}
+
+/* ========================= */
+/* SIDEBAR WIDGETS */
+/* ========================= */
+.sidebar-widget h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.sidebar-widget input {
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.sidebar-widget ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-widget ul li {
+  margin-bottom: 10px;
+}
+
+.sidebar-widget ul li a {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.categories-list li a:hover {
+  color: #caa05c;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: transparent;
+  border: 1px solid #9F9FA442; 
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.tag:hover {
+  background: #caa05c;
+  color: #fff;
+}
+
+/* ========================= */
+/* SEARCH WIDGET */
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border-radius: 50px;
+  border: 1px solid #9F9FA442;
+  background: #fff;
+  outline: none;
+  margin-bottom: 5px;
+}
+
+.search-input-wrapper .search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 18px;
+}
+
+/* ========================= */
+/* RECENT POSTS */
+.recent-posts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recent-posts li {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.recent-posts li img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.recent-post-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.recent-post-content a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+
+.recent-post-content a:hover {
+  color: #caa05c;
+}
+
+.post-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #888;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.post-date svg {
+  font-size: 14px;
+}
+
+/* ========================= */
+/* RESPONSIVE MEDIA QUERIES */
+/* ========================= */
+@media (max-width: 992px) {
+  .blog-section {
+    padding: 60px 20px;
+  }
+
+  .blog-content h1 {
+    font-size: 38px;
+  }
+
+  .blog-breadcrumb {
+    font-size: 16px;
+  }
+
+  .blog-main-layout {
+    flex-direction: column;
+  }
+
+  .blog-sidebar {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-banner {
+    height: 220px;
+  }
+
+  .blog-content h1 {
+    font-size: 32px;
+  }
+
+  .blog-breadcrumb {
+    font-size: 14px;
+  }
+
+  .blog-card {
+    flex-direction: column;
+  }
+
+  .blog-card-image {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px 10px 0 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-content h1 {
+    font-size: 26px;
+  }
+
+  .blog-card h2 {
+    font-size: 18px;
+  }
+
+  .blog-card p {
+    font-size: 14px;
+  }
+
+  .read-more {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+}
+.categories-list li {
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd; /* grey bottom border */
+  padding-bottom: 10px;           /* spacing between text and border */
+  font-size: 18px; 
+  font-weight: 500; 
+  color: #333;
+}
+.categories-list li:not(:last-child) {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+}
+/* ========================= */
+/* MODERN LEFT-ALIGNED PAGINATION */
+/* ========================= */
+.pagination {
+  display: flex;
+  justify-content: flex-start; /* align to left */
+  gap: 8px;
+  margin: 30px 0 0;
+  flex-wrap: wrap; /* wrap on small screens */
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: none;
+  background: #f0f0f0;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover {
+  background: #caa05c;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.pagination button.active {
+  background: #caa05c;
+  color: #fff;
+}
+/* ========================= */
+/* MOBILE-FRIENDLY BLOG CARD FIX */
+/* ========================= */
+@media (max-width: 768px) {
+  .blog-card {
+    flex-direction: column; /* stack image + content vertically */
+    align-items: flex-start; /* remove vertical centering */
+    gap: 15px; /* space between image and content */
+    padding: 15px 0; /* reduce padding for smaller screens */
+  }
+
+  .blog-card-image-wrapper {
+    width: 100%;      /* full width */
+    max-height: none; /* remove max-height */
+    height: auto;     /* auto height based on image */
+    border-radius: 12px; /* optional: keep rounded corners */
+    overflow: hidden;
+  }
+
+  .blog-card-image {
+    width: 100%;
+    height: auto;     /* scale image naturally */
+    object-fit: cover; /* maintain aspect ratio */
+    border-radius: 12px;
+  }
+
+  .blog-card-content {
+    padding: 10px 0; /* reduce padding inside content */
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-card {
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .blog-card-content h2 {
+    font-size: 18px;
+  }
+
+  .blog-card-content p {
+    font-size: 14px;
+  }
+
+  .read-more {
+    font-size: 14px;
+  }
+}
+.no-results {
+  text-align: center;
+  padding: 40px 20px;
+  width: 100%;
+}
+
+.no-results h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.no-results p {
+  color: #777;
+}
+.blog-list.single-blog {
+  gap: 0; /* remove extra grid spacing */
+}
+
+.blog-list.single-blog .blog-card {
+  padding: 10px 0;
+  border-bottom: none;
+}
+/* Remove big vertical space when only 1 blog */
+.blog-section.single-section {
+  padding: 30px 20px; /* instead of 80px */
+}
+.blog-main-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start; /* 🔥 THIS FIXES EXTRA HEIGHT */
+}
+.blog-list.single-blog .blog-card {
+  padding: 10px 0;
+  border-bottom: none;
+}
+.categories-list button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+}
+
+.categories-list button:hover {
+  color: #caa05c;
+}
+
+.active-category {
+  color: #caa05c;
+  font-weight: 600;
+}
+.categories-list li {
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* button reset */
+.categories-list button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+}
+
+/* hover */
+.categories-list li:hover button {
+  color: #caa05c;
+}
+
+/* active state (full row highlight) */
+.categories-list li.active-category button {
+  color: #caa05c;
+  font-weight: 600;
+}

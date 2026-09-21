@@ -1,0 +1,257 @@
+.footer {
+  background-color: #000;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding-top: 50px;
+}
+
+/* CONTAINER */
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* LOGO */
+.footer-logo {
+  width: 200px;
+  margin-bottom: 40px;
+}
+
+.footer-left p {
+  color: #fff;
+  width: 300px; 
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* LINKS */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.3s;
+  font-size: 16px; 
+}
+
+.footer-col ul li:hover {
+  color: #caa05c;
+}
+
+/* RIGHT */
+.footer-phone {
+  font-size: 25px;
+  color: #caa05c;
+  margin-bottom: 5px;
+}
+
+.footer-email {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+/* SOCIALS */
+.footer-socials {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-socials svg {
+  cursor: pointer;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.footer-socials svg:hover {
+  color: #caa05c;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 10px 20px;
+  color: #aaa;
+  font-size: 14px;
+}
+.footer-bottom-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+  color: #fff;
+  font-size: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2); /* 👈 divider */
+  padding-top: 30px;
+}
+.footer-bottom-inner span{
+    color: #caa05c; 
+}
+/* IMAGE SECTION */
+.footer-image {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.footer-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.footer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* prevents overflow cut */
+}
+.footer-overlay h1 {
+  font-size: 200px;
+  font-weight: 700;
+  color: rgba(229, 229, 229, 0.4); /* same faded effect */
+  letter-spacing: 20px;
+  font-family: "Playfair Display", serif;
+  white-space: nowrap;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-overlay h1 {
+    font-size: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-phone {
+    font-size: 24px;
+  }
+
+  .footer-overlay h1 {
+    font-size: 40px;
+  }
+}
+/* ========================= */
+/* FOOTER MOBILE RESPONSIVE */
+/* ========================= */
+@media (max-width: 768px) {
+  /* Stack all footer columns vertically */
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 0 20px; /* prevent content touching screen edges */
+  }
+
+  /* Footer left section (logo + text) */
+  .footer-left p {
+    width: 100%; /* make text full width */
+  }
+
+  .footer-logo {
+    width: 150px; /* smaller logo */
+    margin-bottom: 20px;
+  }
+
+  /* Links */
+  .footer-col ul li {
+    font-size: 14px; /* smaller for mobile */
+    margin-bottom: 10px;
+  }
+
+  /* Right column */
+  .footer-phone {
+    font-size: 22px;
+  }
+
+  .footer-email {
+    font-size: 14px;
+  }
+
+  .footer-socials {
+    gap: 12px;
+  }
+
+  .footer-socials svg {
+    font-size: 18px;
+  }
+
+  /* Footer bottom */
+  .footer-bottom-inner {
+    padding-top: 20px;
+    font-size: 14px;
+  }
+
+  /* Footer image section */
+  .footer-image {
+    height: 180px; /* smaller height for mobile */
+  }
+
+  .footer-overlay h1 {
+    font-size: 40px;
+    letter-spacing: 10px;
+    text-align: center;
+  }
+
+  /* Remove potential overflow on images */
+  .footer-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Ensure no horizontal scroll */
+  .footer, 
+  .footer * {
+    box-sizing: border-box;
+  }
+}
+.footer-link,
+.footer-link-credit {
+  text-decoration: none; /* remove underline */
+  color: inherit;        /* keep original text color */
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover,
+.footer-link-credit:hover {
+  color: #caa05c; /* hover color for visual feedback */
+}
+.footer-link-credit {
+  text-decoration: none; /* remove underline */
+  color: #caa05c;        /* 🔥 make it gold */
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+/* SOCIALS */
+.footer-socials a {
+  color: #fff; /* default icon color */
+  transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #caa05c; /* hover color gold */
+}
+
+/* Optional: keep svg sizing */
+.footer-socials svg {
+  font-size: 20px;
+}

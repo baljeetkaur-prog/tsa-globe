@@ -1,0 +1,292 @@
+.servicesec {
+  width: 100%;
+  background-color: #f6f6f6;
+  background-image: url("/images/bg_image.png");
+  background-size: cover;
+  background-position: center;
+  padding: 100px 20px;
+}
+
+.servicesec-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* HEADER: badge on left, heading on right */
+.servicesec-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 10px; /* spacing before paragraph */
+  flex-wrap: wrap; /* for responsiveness */
+}
+
+.servicesec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid #ccc;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: #000;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+  margin-bottom: 0;
+}
+.servicesec-badge-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  background: #caa05c;
+  border-radius: 50%;
+}
+.servicesec-badge-dot::before,
+.servicesec-badge-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(202, 160, 92, 0.6);
+  animation: servicesec-ring 1.5s infinite;
+}
+
+.servicesec-badge-dot::after {
+  animation-delay: 0.9s;
+}
+
+@keyframes servicesec-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.servicesec-heading {
+  font-size: 60px;
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+  color: #333;
+}
+.servicesec-heading span {
+  color: #caa05c;
+}
+.servicesec-subtext {
+  font-size: 16px;
+  color: #59585d;
+  max-width: 900px;
+  margin-top: 15px; /* spacing below heading */
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.7; 
+}
+
+
+/* CARDS */
+.servicesec-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.servicesec-card {
+  background-color: #fff;
+  flex: 1 1 calc(25% - 30px);
+  border-radius: 12px;
+  padding: 25px;
+
+  display: flex;              /* 🔥 important */
+  flex-direction: column;     /* stack content */
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.servicesec-card:hover {
+ cursor: pointer; 
+}
+.servicesec-header-wrapper {
+  margin-bottom: 60px;
+}
+.servicesec-header-row {
+  display: flex;
+   align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap; /* for responsive stacking */
+}
+
+
+.servicesec-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;   /* tighter */
+  min-height: 60px;     /* still keeps alignment */
+}
+
+.servicesec-card-header h4 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+
+}
+
+.servicesec-card-icon {
+  font-size: 40px;
+  color: #caa05c;
+}
+
+
+.servicesec-card-divider {
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: 10px 0;   /* tighter */
+}
+.servicesec-card-desc {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .servicesec-card {
+    flex: 1 1 calc(50% - 30px);
+  }
+}
+
+@media (max-width: 768px) {
+  .servicesec-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .servicesec-card {
+    flex: 1 1 100%;
+  }
+}
+.servicesec-card-icon svg {
+  stroke-width: 1.3;
+}
+@media (max-width: 992px) {
+
+  .servicesec-header-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .servicesec-heading-column {
+    width: 100%;
+  }
+
+  .servicesec-badge {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 1200px) {
+
+  .servicesec-heading {
+    font-size: 48px;
+  }
+
+  .servicesec-subtext {
+    font-size: 15px;
+    max-width: 700px;
+  }
+
+  .servicesec-card {
+    flex: 1 1 calc(50% - 30px);
+  }
+}
+@media (max-width: 768px) {
+
+  .servicesec {
+    padding: 70px 20px;
+  }
+
+  /* CENTER HEADER */
+  .servicesec-header-row {
+    align-items: left;
+    text-align: left;
+  }
+
+  .servicesec-heading {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  .servicesec-subtext {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  /* CARDS FULL WIDTH */
+  .servicesec-cards {
+    gap: 20px;
+  }
+
+  .servicesec-card {
+    flex: 1 1 100%;
+    padding: 20px;
+  }
+
+  .servicesec-card-header h4 {
+    font-size: 20px;
+  }
+
+  .servicesec-card-desc {
+    font-size: 15px;
+  }
+
+  .servicesec-card-icon {
+    font-size: 32px;
+  }
+}
+@media (max-width: 480px) {
+
+  .servicesec-heading {
+    font-size: 28px;
+  }
+
+  .servicesec-subtext {
+    font-size: 13px;
+  }
+
+  .servicesec-card {
+    padding: 18px;
+  }
+
+  .servicesec-card-header {
+    padding-bottom: 30px;
+  }
+}
+@media (max-width: 768px) {
+  .servicesec-header-wrapper {
+    margin-bottom: 30px; /* was 60px */
+  }
+}
+@media (max-width: 768px) {
+  .servicesec-header-wrapper {
+    margin-bottom: 30px; /* was 60px */
+  }
+}
+@media (max-width: 480px) {
+
+  .servicesec-header-wrapper {
+    margin-bottom: 25px;
+  }
+
+  .servicesec-card {
+    padding: 14px;
+  }
+
+  .servicesec-card-header {
+    padding-bottom: 15px;
+  }
+
+  .servicesec-card-desc {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}

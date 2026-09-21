@@ -1,0 +1,274 @@
+.videosec {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 130px 20px;
+  position: relative;
+  color: #fff;
+  z-index: 1;
+}
+
+/* 🔥 BLACK OVERLAY */
+.videosec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55); /* adjust darkness here */
+  z-index: -1;
+}
+.videosec-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* CENTER PLAY BUTTON */
+.videosec-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 100px;
+}
+
+/* Wrapper */
+.videosec-circle-wrapper {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Main circle */
+.videosec-circle {
+  width: 120px;
+  height: 120px;
+  background: #888; /* greyish */
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  position: relative;
+}
+
+/* Play icon */
+.videosec-play {
+  color: #fff;
+  font-size: 24px;
+}
+
+/* Ripple rings */
+.videosec-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  width: 150px;
+  height: 150px;
+  top: -15px;
+  left: -15px;
+  animation: videosec-ripple 2s infinite;
+}
+
+.videosec-ring.ring2 {
+  animation-delay: 1s;
+}
+
+/* Ripple animation */
+@keyframes videosec-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* BOTTOM CONTENT */
+.videosec-bottom {
+  display: block;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.videosec-heading {
+  font-size: 100px;
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+  display: inline;
+}
+/* Make "Today!" inline anchor */
+.videosec-inline {
+  display: inline;
+}
+
+
+
+.videosec-para {
+  display: inline-block;   /* change from inline */
+  margin-left: 60px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #ddd;
+  max-width: 400px;       /* 🔥 control width here */
+}
+
+/* MODAL */
+.videosec-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.videosec-modal-content {
+  width: 80%;
+  max-width: 900px;
+  height: 500px;
+  background: #000;
+   position: relative; 
+}
+.videosec-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 40px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Optional hover effect */
+.videosec-close:hover {
+  opacity: 0.7;
+}
+/* ========================= */
+/* 🔹 VIDEO SECTION RESPONSIVE */
+/* ========================= */
+
+/* Tablets & small desktops */
+@media (max-width: 992px) {
+  .videosec {
+    padding: 100px 20px;
+  }
+
+  .videosec-heading {
+    font-size: 70px;
+    text-align: center;
+    display: block;
+  }
+
+  .videosec-para {
+    max-width: 90%;
+    margin: 20px auto 0;
+    text-align: center;
+    font-size: 15px;
+    margin-left: 0;
+  }
+
+  .videosec-center {
+    margin-bottom: 60px;
+  }
+
+  .videosec-circle {
+    width: 100px;
+    height: 100px;
+  }
+
+  .videosec-play {
+    font-size: 20px;
+  }
+
+  .videosec-ring {
+    width: 130px;
+    height: 130px;
+    top: -15px;
+    left: -15px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+  .videosec {
+    padding: 70px 20px;
+  }
+
+  .videosec-center {
+    margin-bottom: 30px;
+  }
+
+  .videosec-heading {
+    font-size: 40px;
+    text-align: center;
+    line-height: 1.2;
+    margin: 0 auto;
+  }
+
+  .videosec-para {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 90%;
+    margin: 15px auto 0;
+    text-align: center;
+  }
+
+  .videosec-circle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .videosec-play {
+    font-size: 18px;
+  }
+
+  .videosec-ring {
+    width: 110px;
+    height: 110px;
+    top: -15px;
+    left: -15px;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .videosec {
+    padding: 50px 15px;
+  }
+
+  .videosec-heading {
+    font-size: 32px;
+  }
+
+  .videosec-para {
+    font-size: 13px;
+    max-width: 95%;
+  }
+
+  .videosec-circle {
+    width: 70px;
+    height: 70px;
+  }
+
+  .videosec-play {
+    font-size: 16px;
+  }
+
+  .videosec-ring {
+    width: 100px;
+    height: 100px;
+    top: -15px;
+    left: -15px;
+  }
+}

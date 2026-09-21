@@ -1,0 +1,758 @@
+/* ========================= */
+/* SHOP PAGE */
+/* ========================= */
+
+.shop-page {
+width: 100%;
+font-family: "Poppins", sans-serif;
+background: #f6f6f6;
+color: #333;
+}
+
+/* ========================= */
+/* HERO BANNER */
+/* ========================= */
+
+.shop-banner {
+position: relative;
+width: 100%;
+height: 350px;
+background: url("/images/about.png") center/cover no-repeat;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.shop-banner-overlay {
+position: absolute;
+inset: 0;
+background: rgba(0, 0, 0, 0.8);
+}
+
+.shop-banner-content {
+position: relative;
+z-index: 2;
+text-align: center;
+color: #fff;
+}
+
+.shop-banner-content h1 {
+font-size: 50px;
+font-weight: 600;
+margin-bottom: 10px;
+}
+
+.shop-breadcrumb {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 10px;
+font-size: 18px;
+font-weight: 600;
+}
+
+.shop-breadcrumb a {
+color: #fff;
+text-decoration: none;
+transition: 0.3s;
+}
+
+.shop-breadcrumb a:hover {
+color: #caa05c;
+}
+
+.shop-breadcrumb span {
+color: #fff;
+}
+
+/* ========================= */
+/* CONTAINER */
+/* ========================= */
+
+.shop-container {
+max-width: 1400px;
+margin: auto;
+padding-left: 20px;
+padding-right: 20px;
+}
+
+/* ========================= */
+/* INTRO */
+/* ========================= */
+
+.shop-intro {
+padding: 80px 20px 50px;
+background: #f6f6f6;
+}
+
+.shop-section-header {
+max-width: 900px;
+margin: auto;
+text-align: center;
+}
+
+.shop-badge {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 8px 18px;
+border-radius: 50px;
+border: 1px solid #ccc;
+background: rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(10px);
+font-size: 13px;
+font-weight: 500;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 20px;
+}
+
+.shop-badge-dot {
+position: relative;
+width: 10px;
+height: 10px;
+background: #caa05c;
+border-radius: 50%;
+}
+
+.shop-badge-dot::before,
+.shop-badge-dot::after {
+content: "";
+position: absolute;
+inset: 0;
+border-radius: 50%;
+border: 2px solid rgba(202, 160, 92, 0.6);
+animation: shop-ring 1.5s infinite;
+}
+
+.shop-badge-dot::after {
+animation-delay: 0.9s;
+}
+
+@keyframes shop-ring {
+0% {
+transform: scale(1);
+opacity: 0.8;
+}
+
+70% {
+transform: scale(2.5);
+opacity: 0;
+}
+
+100% {
+transform: scale(2.5);
+opacity: 0;
+}
+}
+
+.shop-main-heading {
+font-size: 60px;
+font-family: "Playfair Display", serif;
+font-weight: 600;
+line-height: 1.2;
+color: #333;
+margin-bottom: 20px;
+}
+
+.shop-main-heading span {
+color: #caa05c;
+}
+
+.shop-section-header p {
+color: #777;
+font-size: 15px;
+line-height: 1.7;
+max-width: 750px;
+margin: auto;
+}
+
+/* ========================= */
+/* CATEGORY SECTION */
+/* ========================= */
+
+.shop-category {
+padding: 70px 20px;
+background: #f6f6f6;
+}
+
+.shop-category-alt {
+background: #ededed;
+}
+
+/* ========================= */
+/* CATEGORY HEADER */
+/* ========================= */
+
+.shop-category-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+gap: 40px;
+margin-bottom: 45px;
+}
+
+.shop-category-header > div {
+flex: 1;
+}
+
+.shop-category-label {
+display: inline-block;
+color: #caa05c;
+font-size: 13px;
+font-weight: 600;
+letter-spacing: 1.5px;
+margin-bottom: 10px;
+}
+
+.shop-category-header h2 {
+font-family: "Playfair Display", serif;
+font-size: 48px;
+line-height: 1.2;
+font-weight: 600;
+color: #333;
+margin: 0;
+}
+
+.shop-category-header h2 span {
+color: #caa05c;
+}
+
+.shop-category-header p {
+max-width: 430px;
+color: #777;
+line-height: 1.7;
+margin: 0;
+}
+
+/* ========================= */
+/* PRODUCTS GRID */
+/* ========================= */
+
+.shop-products-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 25px;
+}
+
+/* ========================= */
+/* PRODUCT CARD */
+/* ========================= */
+
+.shop-product-card {
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  transition: all 0.3s ease;
+
+  display: flex;
+  flex-direction: column;
+}
+/* ========================= */
+/* PRODUCT IMAGE */
+/* ========================= */
+
+.shop-product-image {
+width: 100%;
+height: 280px;
+overflow: hidden;
+background: #eee;
+}
+
+.shop-product-image img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+transition: transform 0.7s ease-in-out;
+}
+
+.shop-product-card:hover .shop-product-image img {
+transform: scale(1.05);
+cursor: pointer;
+}
+
+/* ========================= */
+/* PRODUCT CONTENT */
+/* ========================= */
+
+.shop-product-content {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.shop-product-content h3 {
+  font-size: 19px;
+  font-weight: 600;
+  color: #222;
+  line-height: 1.4;
+  min-height: 54px;
+  margin: 0 0 18px;
+}
+
+/* ========================= */
+/* WHATSAPP BUTTON */
+/* ========================= */
+
+/* ========================= */
+/* WHATSAPP BUTTON */
+/* ========================= */
+
+.shop-enquiry-btn {
+  width: 100%;
+  padding: 11px 15px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background: #000;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: auto;
+}
+
+.shop-whatsapp-icon {
+  font-size: 19px;
+  color: #25d366;
+  transition: 0.3s ease;
+}
+
+.shop-enquiry-btn:hover {
+  background: #333;
+  border-color: #000;
+  color: #fff;
+}
+
+.shop-enquiry-btn:hover .shop-whatsapp-icon {
+  color: #25d366;
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media (max-width: 1100px) {
+.shop-products-grid {
+grid-template-columns: repeat(3, 1fr);
+}
+
+.shop-category-header h2 {
+font-size: 42px;
+}
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media (max-width: 992px) {
+.shop-products-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+
+.shop-category-header {
+align-items: flex-start;
+flex-direction: column;
+gap: 15px;
+}
+
+.shop-category-header p {
+max-width: 700px;
+}
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 768px) {
+.shop-banner {
+height: 220px;
+}
+
+.shop-banner-content h1 {
+font-size: 32px;
+line-height: 1.3;
+}
+
+.shop-breadcrumb {
+font-size: 14px;
+}
+
+.shop-intro {
+padding: 60px 20px 30px;
+}
+
+.shop-main-heading {
+font-size: 32px;
+line-height: 1.3;
+}
+
+.shop-section-header p {
+font-size: 14px;
+}
+
+.shop-category {
+padding: 55px 20px;
+}
+
+.shop-category-header h2 {
+font-size: 32px;
+line-height: 1.3;
+}
+
+.shop-category-header p {
+font-size: 14px;
+}
+
+.shop-products-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 18px;
+}
+
+.shop-product-image {
+height: 220px;
+}
+
+.shop-product-content {
+padding: 18px;
+}
+
+.shop-product-content h3 {
+font-size: 17px;
+min-height: auto;
+}
+
+.shop-enquiry-btn {
+  width: 100%;
+  height: 40px;
+  padding: 8px 15px;
+  font-size: 13px;
+  line-height: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.shop-whatsapp-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+}
+
+/* ========================= */
+/* SMALL MOBILE */
+/* ========================= */
+
+@media (max-width: 480px) {
+.shop-products-grid {
+grid-template-columns: 1fr;
+gap: 20px;
+}
+
+.shop-product-image {
+height: 260px;
+}
+
+.shop-product-content {
+padding: 20px;
+}
+
+.shop-product-content h3 {
+font-size: 18px;
+}
+
+.shop-category-header h2 {
+font-size: 30px;
+}
+}
+@media (max-width: 768px) {
+  .shop-enquiry-btn {
+    padding: 8px 10px;
+    min-height: 38px;
+    height: 38px;
+    font-size: 13px;
+    line-height: 1;
+    gap: 6px;
+  }
+
+  .shop-whatsapp-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+}
+@media (max-width: 768px) {
+  .shop-enquiry-btn {
+    width: 100%;
+    height: 40px;
+    padding: 8px 15px;
+    font-size: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .shop-whatsapp-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+}
+/* ========================= */
+/* PRODUCT BUTTONS */
+/* ========================= */
+
+.shop-product-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  margin-top: auto;
+}
+
+/* ========================= */
+/* VIEW MORE BUTTON */
+/* ========================= */
+
+.shop-view-btn {
+  width: 100%;
+  height: 40px;
+
+  padding: 8px 10px;
+
+  border: 1px solid #222;
+  border-radius: 30px;
+
+  background: #fff;
+  color: #222;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  transition: all 0.3s ease;
+}
+
+.shop-view-btn svg {
+  font-size: 15px;
+}
+
+.shop-view-btn:hover {
+  background: #222;
+  color: #fff;
+}
+
+/* ========================= */
+/* WHATSAPP BUTTON */
+/* ========================= */
+
+.shop-enquiry-btn {
+  width: 100%;
+  height: 40px;
+
+  padding: 8px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 30px;
+
+  background: #000;
+  color: #fff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  transition: all 0.3s ease;
+
+  margin-top: 0;
+}
+
+.shop-whatsapp-icon {
+  font-size: 18px;
+  color: #25d366;
+}
+
+.shop-enquiry-btn:hover {
+  background: #333;
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 768px) {
+  .shop-product-buttons {
+    gap: 8px;
+  }
+
+  .shop-view-btn,
+  .shop-enquiry-btn {
+    height: 38px;
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+
+  .shop-view-btn svg {
+    font-size: 14px;
+  }
+
+  .shop-whatsapp-icon {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .shop-product-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-view-btn,
+  .shop-enquiry-btn {
+    height: 40px;
+  }
+}
+ /* ========================= */
+/* PRODUCT BUTTONS */
+/* ========================= */
+
+.shop-product-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* ========================= */
+/* VIEW MORE BUTTON */
+/* ========================= */
+
+.shop-view-btn {
+  width: 100%;
+  height: 40px;
+  padding: 8px 10px;
+
+  border: 1px solid #222;
+  border-radius: 30px;
+
+  background: #fff;
+  color: #222;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  transition: all 0.3s ease;
+}
+
+.shop-view-btn svg {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.shop-view-btn:hover {
+  background: #222;
+  color: #fff;
+}
+
+/* ========================= */
+/* WHATSAPP BUTTON */
+/* ========================= */
+
+.shop-enquiry-btn {
+  width: 100%;
+  height: 40px;
+  padding: 8px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 30px;
+
+  background: #000;
+  color: #fff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  transition: all 0.3s ease;
+}
+
+.shop-whatsapp-icon {
+  font-size: 18px;
+  color: #25d366;
+  flex-shrink: 0;
+}
+
+.shop-enquiry-btn:hover {
+  background: #333;
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 768px) {
+  .shop-product-buttons {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .shop-view-btn,
+  .shop-enquiry-btn {
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    padding: 6px 12px;
+
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .shop-view-btn svg {
+    font-size: 14px;
+  }
+
+  .shop-whatsapp-icon {
+    font-size: 16px;
+  }
+}

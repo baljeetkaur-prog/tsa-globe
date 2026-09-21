@@ -1,0 +1,204 @@
+.stats {
+  width: 100%;
+  background-color: #f6f6f6;
+  padding: 60px 20px 150px;
+}
+
+.stats-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* GRID */
+.stats-grid {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stats-card {
+  flex: 1 1 calc(25% - 40px);
+}
+
+/* NUMBER */
+.stats-number {
+  font-size: 60px;
+  font-weight: 600;
+  color: #000;
+  font-family: "Playfair Display", serif;
+}
+
+/* DIVIDER */
+.stats-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #dcdcdc;
+  margin: 15px 0;
+}
+
+/* TITLE */
+.stats-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+  font-family: "Poppins", sans-serif;
+  margin-bottom: 10px;
+}
+
+/* DESC */
+.stats-desc {
+  font-size: 14px;
+  color: #777;
+  line-height: 1.6;
+  font-family: "Poppins", sans-serif;
+}
+
+/* BRAND SECTION */
+.stats-brand {
+  margin-top: 100px;
+  position: relative;
+  overflow: visible; 
+}
+
+/* BIG TEXT */
+.stats-brand-text {
+  width: 100%;
+  font-size: 210px; /* bigger */
+  font-weight: 700;
+    z-index: 1;
+      position: relative;
+
+  text-align: center;
+  color: #e5e5e5; /* softer grey */
+  letter-spacing: 20px;
+  font-family: "Playfair Display", serif;
+  white-space: nowrap; /* keeps it in one line */
+  margin-top: 10px; 
+}
+.stats-brand-image {
+  position: absolute;
+  top: 50%;
+  left: 50%; /* ✅ center properly */
+  transform: translate(-50%, -50%);
+  
+  width: 90%;          /* ✅ responsive */
+  max-width: 1000px;  /* ✅ limit for large screens */
+  
+  z-index: 2;
+  pointer-events: none; /* optional */
+}
+.stats-brand-image img {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 1024px) {
+  .stats-brand-text {
+    font-size: 100px;
+    letter-spacing: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-brand-text {
+    font-size: 60px;
+    letter-spacing: 5px;
+  }
+
+  .stats-brand-image img {
+    width: 180px;
+  }
+}
+@media (max-width: 768px) {
+
+  /* 🔥 STACK CARDS IN COLUMN */
+  .stats-grid {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .stats-card {
+    flex: 1 1 100%;
+  }
+
+  /* 🔥 SMALLER NUMBERS */
+  .stats-number {
+    font-size: 40px;
+  }
+
+  /* 🔥 TITLE + DESC */
+  .stats-title {
+    font-size: 18px;
+  }
+
+  .stats-desc {
+    font-size: 13px;
+  }
+
+  /* 🔥 REDUCE SECTION PADDING */
+  .stats {
+    padding: 50px 15px;
+  }
+
+  /* 🔥 BRAND SECTION FIX */
+  .stats-brand {
+    margin-top: 80px;
+  }
+
+  /* 🔥 BIG TEXT SMALLER */
+  .stats-brand-text {
+    font-size: 80px;
+    letter-spacing: 3px;
+    margin-top: 80px;
+  }
+
+  /* 🔥 FIX IMAGE POSITION */
+  .stats-brand-image {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 300px;
+    margin: 10px auto 0;
+  }
+
+  .stats-brand-image img {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+
+  .stats-number {
+    font-size: 32px;
+  }
+
+  .stats-title {
+    font-size: 16px;
+  }
+
+  .stats-desc {
+    font-size: 12px;
+  }
+
+  .stats-brand-text {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+}
+@media (max-width: 768px) {
+
+  /* 🔥 FIX TOP SPACE */
+  .stats {
+    padding: 30px 15px 40px; /* reduced top */
+  }
+
+  /* 🔥 REDUCE GAP BEFORE BRAND */
+  .stats-brand {
+    margin-top: 40px;
+  }
+
+  /* 🔥 REMOVE EXTRA PUSH */
+  .stats-brand-text {
+    margin-top: 20px;  /* was 80px */
+  }
+
+}
